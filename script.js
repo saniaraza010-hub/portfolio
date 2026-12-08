@@ -40,3 +40,4 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   document.getElementById("formNote").textContent = "Opening your email app…";
   window.location.href = `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
 });
+
