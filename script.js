@@ -63,6 +63,7 @@ revealItems.forEach((el, i) => {
   window.location.href = `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
 });
 
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
 <script>
   const items = document.querySelectorAll(
     'section h2, section h3, section p, section img, section form'
