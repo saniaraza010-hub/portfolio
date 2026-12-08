@@ -78,3 +78,51 @@
 .project-mock-body h3 { font: 600 30px/1.1 var(--serif); margin: 10px 0 6px; }
 .project-mock-body p { font-size: 12px; color: var(--muted); margin: 0 0 18px; }
 .project-mock-body .mock-pill { font-size: 9px; padding: 9px 15px; }
+
+.skill-card p { margin-inline: auto; }
+
+/* ===== Hero buttons ===== */
+.hero-actions { flex-wrap: wrap; }
+.button-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.button-outline:hover { background: var(--ink); color: #fff; }
+
+/* ===== Qualifications ===== */
+.qual-heading { text-align: center; margin-bottom: 48px; }
+.qual-list { max-width: 760px; margin: 0 auto; }
+.qual-item { display: grid; grid-template-columns: 170px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid var(--line); }
+.qual-item:last-child { border-bottom: 1px solid var(--line); }
+.qual-year { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #879a4c; padding-top: 4px; }
+.qual-item h3 { margin: 0 0 4px; font-size: 20px; }
+.qual-item p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* ===== Projects with images ===== */
+.projects-grid { grid-template-columns: repeat(2, minmax(0, 500px)); }
+.project-shot { padding: 0; height: 280px; background: #dfe8d0; border: 1px solid var(--line); }
+.project-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.project-card .tags { justify-content: flex-start; }
+.project-card .project-info { text-align: left; }
+.project-arrow { transition: transform .2s; }
+.project-card:hover .project-arrow { transform: translate(3px, -3px); }
+
+/* ===== WhatsApp ===== */
+.contact-actions { margin-top: 26px; }
+.button-whatsapp { background: #25d366; color: #0b3d1e; }
+.whatsapp-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 30;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #25d366; display: grid; place-items: center;
+  box-shadow: 0 10px 28px rgba(0,0,0,.25); transition: transform .2s;
+}
+.whatsapp-float:hover { transform: scale(1.08); }
+
+@media (max-width: 800px) {
+  .projects-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .qual-item { grid-template-columns: 1fr; gap: 6px; }
+  .project-shot { height: 220px; }
+  .whatsapp-float { right: 16px; bottom: 16px; }
+}
+.hero-actions { flex-wrap: wrap; }
+.button-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+.button-outline:hover { background: var(--ink); color: #fff; }

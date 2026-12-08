@@ -23,6 +23,11 @@ const portfolioEmail = "saniaraza010@gmail.com";
 document.getElementById("emailLink").href = `mailto:${portfolioEmail}`;
 document.getElementById("emailLink").textContent = `${portfolioEmail} ↗`;
 
+const whatsappNumber = "923341851097";
+const whatsappMessage = "Hello Saniya, I saw your portfolio and would like to talk.";
+document.querySelectorAll("[data-whatsapp]").forEach(link => {
+  link.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+});
 document.getElementById("contactForm").addEventListener("submit", event => {
   event.preventDefault();
   const name = document.getElementById("name").value.trim();
