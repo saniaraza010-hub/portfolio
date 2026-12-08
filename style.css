@@ -126,3 +126,16 @@
 .hero-actions { flex-wrap: wrap; }
 .button-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
 .button-outline:hover { background: var(--ink); color: #fff; } 
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
