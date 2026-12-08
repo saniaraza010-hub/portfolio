@@ -34,6 +34,28 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   const email = document.getElementById("email").value.trim();
   const message = document.getElementById("message").value.trim();
 
+  // ===== Scroll reveal =====
+const revealItems = document.querySelectorAll(
+  ".section-heading, .about-content, .qual-item, .skill-card, .project-card, .contact-inner > div, .contact-form"
+);
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    el.classList.add("show");
+    // animation khatam hone par class hata do, taake hover effects theek chalein
+    el.addEventListener("animationend", () => el.classList.remove("reveal", "show"), { once: true });
+    revealObserver.unobserve(el);
+  });
+}, { threshold: 0.15 });
+
+revealItems.forEach((el, i) => {
+  el.classList.add("reveal");
+  el.style.animationDelay = (i % 3) * 0.12 + "s";
+  revealObserver.observe(el);
+});
+  
   if (!name || !email || !message) return;
   const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
   const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
@@ -60,19 +82,22 @@ document.getElementById("contactForm").addEventListener("submit", event => {
     el.style.transitionDelay = (i % 4) * 0.1 + 's';
     observer.observe(el);
   });
-const words = ["Web Developer", "Frontend Developer", "Problem Solver"];
-let w = 0, c = 0, del = false;
-
-function type() {
-  const el = document.getElementById('typed');
-  if (!el) return;
-  const word = words[w];
-  el.textContent = word.slice(0, c);
-
-  if (!del && c < word.length) { c++; setTimeout(type, 100); }
-  else if (!del) { del = true; setTimeout(type, 1200); }
-  else if (c > 0) { c--; setTimeout(type, 50); }
-  else { del = false; w = (w + 1) % words.length; setTimeout(type, 300); }
-}
-type();
 </script>
+  
+// ===== Typing effect =====
+(function () {
+  const words = ["responsive websites", "clean UI designs", "frontend projects"];
+  const el = document.getElementById("typed");
+  if (!el) return;
+  let w = 0, c = 0, deleting = false;
+
+  function tick() {
+    const word = words[w];
+    el.textContent = word.slice(0, c);
+    if (!deleting && c < word.length) { c++; setTimeout(tick, 100); }
+    else if (!deleting) { deleting = true; setTimeout(tick, 1200); }
+    else if (c > 0) { c--; setTimeout(tick, 50); }
+    else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 300); }
+  }
+  tick();
+})();
