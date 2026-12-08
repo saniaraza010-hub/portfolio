@@ -60,4 +60,19 @@ document.getElementById("contactForm").addEventListener("submit", event => {
     el.style.transitionDelay = (i % 4) * 0.1 + 's';
     observer.observe(el);
   });
+const words = ["Web Developer", "Frontend Developer", "Problem Solver"];
+let w = 0, c = 0, del = false;
+
+function type() {
+  const el = document.getElementById('typed');
+  if (!el) return;
+  const word = words[w];
+  el.textContent = word.slice(0, c);
+
+  if (!del && c < word.length) { c++; setTimeout(type, 100); }
+  else if (!del) { del = true; setTimeout(type, 1200); }
+  else if (c > 0) { c--; setTimeout(type, 50); }
+  else { del = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+}
+type();
 </script>
