@@ -125,4 +125,4 @@
 }
 .hero-actions { flex-wrap: wrap; }
 .button-outline { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-.button-outline:hover { background: var(--ink); color: #fff; }
+.button-outline:hover { background: var(--ink); color: #fff; } 
