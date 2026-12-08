@@ -41,3 +41,23 @@ document.getElementById("contactForm").addEventListener("submit", event => {
   window.location.href = `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
 });
 
+<script>
+  const items = document.querySelectorAll(
+    'section h2, section h3, section p, section img, section form'
+  );
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  items.forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i % 4) * 0.1 + 's';
+    observer.observe(el);
+  });
+</script>
