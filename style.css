@@ -42,7 +42,13 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-
+.card, .btn {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover, .btn:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
 /* ===== Selected Work ===== */
 .projects-heading {
   display: flex;
