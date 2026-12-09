@@ -227,3 +227,6 @@ body.dark { --ink: #eef1e6; --muted: #a3ab9a; --paper: #161b17; --white: #212823
 .cursor { color: #879a4c; animation: blink 1s infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+.contact-actions {
+  margin-bottom: 40px;
+}
