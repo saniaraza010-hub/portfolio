@@ -230,3 +230,25 @@ body.dark { --ink: #eef1e6; --muted: #a3ab9a; --paper: #161b17; --white: #212823
 .contact-actions {
   margin-bottom: 40px;
 }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes floaty {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+.floating-tag { animation: floaty 4s ease-in-out infinite; }
+.visual-card { animation: floaty 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .floating-tag, .visual-card { animation: none; }
+}
