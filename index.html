@@ -301,6 +301,30 @@
 </a>
 
   <script>
+(function () {
+  var old = document.getElementById('typed');
+  if (!old) return;
+  old.style.display = 'none';
+  old.id = 'typedOld';
+  var el = document.createElement('span');
+  el.id = 'typedText';
+  old.parentNode.insertBefore(el, old);
+
+  var words = ['responsive websites.', 'clean user interfaces.', 'modern web pages.', 'creative ideas online.'];
+  var w = 0, c = 0, deleting = false;
+
+  function tick() {
+    var word = words[w];
+    el.textContent = word.substring(0, c);
+    if (!deleting && c < word.length) { c++; setTimeout(tick, 90); }
+    else if (!deleting) { deleting = true; setTimeout(tick, 1400); }
+    else if (c > 0) { c--; setTimeout(tick, 45); }
+    else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 400); }
+  }
+  tick();
+})();
+</script>
+  <script>
 document.getElementById('cvBtn').addEventListener('click', function (e) {
   e.preventDefault();
   e.stopPropagation();
@@ -325,7 +349,30 @@ document.getElementById('cvBtn').addEventListener('click', function (e) {
     });
 });
 </script>
-<script src="script.js"></script>
   <script src="script.js"></script>
+  <script>
+(function () {
+  var old = document.getElementById('typed');
+  if (!old) return;
+  old.style.display = 'none';
+  old.id = 'typedOld';
+  var el = document.createElement('span');
+  el.id = 'typedText';
+  old.parentNode.insertBefore(el, old);
+
+  var words = ['responsive websites.', 'clean user interfaces.', 'modern web pages.', 'creative ideas online.'];
+  var w = 0, c = 0, deleting = false;
+
+  function tick() {
+    var word = words[w];
+    el.textContent = word.substring(0, c);
+    if (!deleting && c < word.length) { c++; setTimeout(tick, 90); }
+    else if (!deleting) { deleting = true; setTimeout(tick, 1400); }
+    else if (c > 0) { c--; setTimeout(tick, 45); }
+    else { deleting = false; w = (w + 1) % words.length; setTimeout(tick, 400); }
+  }
+  tick();
+})();
+</script>
 </body> 
 </html>
