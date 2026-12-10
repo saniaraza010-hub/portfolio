@@ -252,3 +252,67 @@ body.dark { --ink: #eef1e6; --muted: #a3ab9a; --paper: #161b17; --white: #212823
   .reveal { opacity: 1; transform: none; transition: none; }
   .floating-tag, .visual-card { animation: none; }
 }
+
+/* ===== MOBILE FIXES (style.css ke bilkul end mein) ===== */
+
+/* 1. Side scroll band karo */
+html { overflow-x: hidden; }
+img, svg { max-width: 100%; }
+
+/* 2. Navbar: 860px tak hamburger menu */
+@media (max-width: 860px) {
+  .menu-toggle {
+    display: block;
+    order: 2;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    font-size: 26px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .theme-toggle { order: 1; margin-left: auto; margin-right: 8px; }
+  .nav-cta { display: none; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 24px 24px;
+    font-size: 15px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-links.open { display: flex; }
+}
+
+/* 3. Mobile (600px tak) */
+@media (max-width: 600px) {
+  .hero-visual { overflow: hidden; min-height: 440px; }
+  .orbit { width: 300px; height: 300px; }
+  .orbit-two { width: 340px; height: 340px; }
+  .visual-card { width: min(280px, 86%); }
+
+  .hero h1 { font-size: clamp(38px, 12vw, 52px); letter-spacing: -2px; }
+  .section-heading h2 { font-size: clamp(34px, 10vw, 44px); letter-spacing: -1px; }
+  .contact-inner h2 { font-size: clamp(38px, 12vw, 53px); }
+
+  .hero-actions { flex-direction: column; align-items: stretch; gap: 14px; }
+  .hero-actions .button { width: 100%; }
+  .hero-actions .text-link { align-self: center; }
+
+  .skill-card { padding: 24px 20px; }
+  .contact-form input,
+  .contact-form textarea { font-size: 16px; }   /* iPhone zoom rokne ke liye */
+  .whatsapp-float { width: 50px; height: 50px; }
+}
+
+/* 4. Bohat chhoti screens (380px tak) */
+@media (max-width: 380px) {
+  .container { width: calc(100% - 28px); }
+  .hero-meta { gap: 16px; }
+  .strip-inner b { display: none; }
+}
